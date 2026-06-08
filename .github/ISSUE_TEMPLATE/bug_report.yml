@@ -1,0 +1,71 @@
+name: Bug
+description: 결함 또는 오류를 등록합니다.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        결함 관리 실습용 버그 등록 양식입니다. 재현 가능한 정보 위주로 작성해 주세요.
+  - type: textarea
+    id: summary
+    attributes:
+      label: 결함 요약
+      description: 어떤 문제가 발생했는지 한두 문장으로 적어 주세요.
+      placeholder: 예) 속도 계산 결과가 특정 입력에서 음수로 표시됩니다.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 절차
+      description: 같은 문제를 다시 확인할 수 있도록 단계별로 적어 주세요.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 결과
+      description: 정상이라면 어떤 결과가 나와야 하나요?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 결과
+      description: 실제로 관찰한 결과를 적어 주세요.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 심각도
+      options:
+        - Critical
+        - Major
+        - Minor
+        - Trivial
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 환경
+      description: OS, 브라우저, 버전, 빌드 번호 등 관련 환경 정보를 적어 주세요.
+      placeholder: 예) Windows 11, Chrome 125, v1.0.0
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 증거 자료
+      description: 로그, 스크린샷, 입력값, 파일명 등 참고 자료를 첨부하거나 적어 주세요.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 등록 전 확인
+      options:
+        - label: 동일한 결함이 이미 등록되어 있는지 확인했습니다.
+        - label: 재현 절차와 기대/실제 결과를 구분해서 작성했습니다.
